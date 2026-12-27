@@ -1,25 +1,80 @@
 import { useEffect, useState } from 'react'
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import './App.css'
-import { ArrowUpIcon, NAV_LINKS, PROFILE } from './data'
-import About from './pages/About'
-import Contact from './pages/Contact'
-import Home from './pages/Home'
-import Projects from './pages/Projects'
-import Skills from './pages/Skills'
-
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [pathname])
-  return null
-}
+import { NAV_LINKS, PROFILE, PROJECTS, SKILL_GROUPS } from './data'
+import {
+  ArrowRightIcon,
+  ArrowUpIcon,
+  CodeIcon,
+  ExternalIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  MapPinIcon,
+  SparkleIcon,
+} from './icons'
+import reactLogo from './assets/react.svg'
+import goLogo from './assets/go.svg'
+import cppLogo from './assets/cplusplus.svg'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState('#inicio')
 
+  // Animação de digitação na Hero (dispara quando a página é aberta)
+  const line1 = 'Olá, eu sou'
+  const line2 = PROFILE.name
+  const line3 = PROFILE.role
+  const reducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  const [typed1, setTyped1] = useState(() => (reducedMotion() ? line1 : ''))
+  const [typed2, setTyped2] = useState(() => (reducedMotion() ? line2 : ''))
+  const [typed3, setTyped3] = useState(() => (reducedMotion() ? line3 : ''))
+  const [typingDone, setTypingDone] = useState(() => reducedMotion())
+
+  useEffect(() => {
+    if (reducedMotion()) return
+
+    let i = 0
+    let j = 0
+    let k = 0
+    const timers: number[] = []
+
+    const type3 = () => {
+      if (k <= line3.length) {
+        setTyped3(line3.slice(0, k))
+        k++
+        timers.push(window.setTimeout(type3, 45))
+      } else {
+        setTypingDone(true)
+      }
+    }
+    const type2 = () => {
+      if (j <= line2.length) {
+        setTyped2(line2.slice(0, j))
+        j++
+        timers.push(window.setTimeout(type2, 55))
+      } else {
+        timers.push(window.setTimeout(type3, 250))
+      }
+    }
+    const type1 = () => {
+      if (i <= line1.length) {
+        setTyped1(line1.slice(0, i))
+        i++
+        timers.push(window.setTimeout(type1, 55))
+      } else {
+        timers.push(window.setTimeout(type2, 250))
+      }
+    }
+
+    timers.push(window.setTimeout(type1, 300))
+    return () => timers.forEach(clearTimeout)
+  }, [line1, line2, line3])
+
+  // Navbar com efeito ao rolar + seção ativa
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()
@@ -27,10 +82,52 @@ function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  useEffect(() => {
+    const ids = NAV_LINKS.map((link) => link.href.slice(1))
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`)
+          }
+        })
+      },
+      { rootMargin: '-35% 0px -55% 0px' },
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  const scrollTo = (href: string) => {
+    setMenuOpen(false)
+    const el = document.querySelector(href)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get('name') || '')
+    const email = String(data.get('email') || '')
+    const message = String(data.get('message') || '')
+    const subject = encodeURIComponent(`Contato pelo portfólio - ${name}`)
+    const body = encodeURIComponent(`Nome: ${name}\nEmail: ${email}\n\n${message}`)
+    window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`
+  }
+
+  const cursor = () => (
+    <span className="typing-cursor active" aria-hidden="true">|</span>
+  )
+
   return (
     <div className="app">
-      <ScrollToTop />
-
       {/* Fundo com blobs */}
       <div className="bg-blobs" aria-hidden="true">
         <div className="blob blob-1" />
@@ -41,9 +138,13 @@ function App() {
       {/* Navbar */}
       <header className={`nav ${scrolled ? 'scrolled' : ''}`}>
         <div className="nav-inner">
-          <NavLink className="nav-logo" to="/" onClick={() => setMenuOpen(false)}>
+          <a
+            className="nav-logo"
+            href="#inicio"
+            onClick={(e) => { e.preventDefault(); scrollTo('#inicio') }}
+          >
             <span>&lt;</span>{PROFILE.handle}<span>/&gt;</span>
-          </NavLink>
+          </a>
 
           <button
             className={`nav-toggle ${menuOpen ? 'open' : ''}`}
@@ -59,43 +160,403 @@ function App() {
 
           <nav id="nav-menu" className={`nav-links ${menuOpen ? 'open' : ''}`}>
             {NAV_LINKS.map((link) => (
-              <NavLink
+              <a
                 key={link.href}
-                to={link.href}
-                end={link.href === '/'}
-                className={({ isActive }) =>
-                  `${link.href === '/contato' ? 'nav-cta' : ''} ${isActive ? 'active' : ''}`.trim()
-                }
-                onClick={() => setMenuOpen(false)}
+                href={link.href}
+                className={`${link.href === '#contato' ? 'nav-cta' : ''} ${activeSection === link.href ? 'active' : ''}`.trim()}
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollTo(link.href)
+                }}
               >
                 {link.label}
-              </NavLink>
+              </a>
             ))}
           </nav>
         </div>
       </header>
 
-      <main className="main-content">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/sobre" element={<About />} />
-          <Route path="/projetos" element={<Projects />} />
-          <Route path="/habilidades" element={<Skills />} />
-          <Route path="/contato" element={<Contact />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
+      <main>
+        {/* Início (Hero) */}
+        <section className="hero page-home" id="inicio">
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <p className="hero-badge glass">
+                <span className="dot" />
+                Disponível para novos projetos
+              </p>
+
+              <h1 className="hero-title" aria-label={`${line1} ${line2}`}>
+                <span className="typing-line">
+                  {typed1}
+                  {typed1.length < line1.length && cursor()}
+                </span>
+                <span className="name typing-line">
+                  {typed2}
+                  {typed1.length >= line1.length && typed2.length < line2.length && cursor()}
+                </span>
+              </h1>
+
+              <p className="hero-role" aria-label={line3}>
+                {typed3}
+                {typed2.length >= line2.length && !typingDone && cursor()}
+                {typingDone && (
+                  <span className="typing-cursor" aria-hidden="true">|</span>
+                )}
+              </p>
+
+              <p className="hero-description">
+                Gosto de construir soluções que vão do baixo nível ao web:
+                de ferramentas em C/C++ e jogos com Raylib a aplicações
+                completas com React, TypeScript e Node.js.
+              </p>
+
+              <div className="hero-actions">
+                <a
+                  className="btn btn-primary"
+                  href="#projetos"
+                  onClick={(e) => { e.preventDefault(); scrollTo('#projetos') }}
+                >
+                  Ver projetos
+                  <ArrowRightIcon />
+                </a>
+                <a
+                  className="btn btn-outline"
+                  href="#contato"
+                  onClick={(e) => { e.preventDefault(); scrollTo('#contato') }}
+                >
+                  Entre em contato
+                </a>
+              </div>
+
+              <div className="hero-socials">
+                <a className="social-link" href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                  <GitHubIcon />
+                </a>
+                <a className="social-link" href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                  <LinkedInIcon />
+                </a>
+                <a className="social-link" href={`mailto:${PROFILE.email}`} aria-label="Email">
+                  <MailIcon />
+                </a>
+              </div>
+            </div>
+
+            <div className="hero-visual">
+              <div className="hero-card glass">
+                <div className="hero-card-inner">
+                  <div className="hero-avatar">
+                    <img className="hero-avatar-img" src={PROFILE.avatar} alt={`Foto de ${PROFILE.name}`} />
+                  </div>
+                  <div className="hero-card-info">
+                    <p className="name">{PROFILE.name}</p>
+                    <p className="role">@{PROFILE.handle}</p>
+                  </div>
+                  <div className="hero-card-status">
+                    <span className="dot" />
+                    Aberto a oportunidades
+                  </div>
+                </div>
+              </div>
+
+              <div className="hero-float hero-float-1 glass">
+                <span className="icon"><img src={reactLogo} width={50} alt="React" /></span>
+                <span>React</span>
+              </div>
+              <div className="hero-float hero-float-2 glass">
+                <span className="icon"><img src={goLogo} width={50} alt="Go" /></span>
+                <span>Go</span>
+              </div>
+              <div className="hero-float hero-float-3 glass">
+                <span className="icon"><img src={cppLogo} width={50} alt="C++" /></span>
+                <span>C++</span>
+              </div>
+            </div>
+          </div>
+
+          <a
+            className="hero-scroll"
+            href="#sobre"
+            onClick={(e) => { e.preventDefault(); scrollTo('#sobre') }}
+            aria-label="Rolar para a seção Sobre"
+          >
+            <span className="mouse" />
+            <span>Scroll</span>
+          </a>
+        </section>
+
+        {/* Sobre */}
+        <section className="section" id="sobre">
+          <div className="container">
+            <p className="section-label">Sobre mim</p>
+            <h2 className="section-title">
+              Um pouco sobre <span className="accent">quem eu sou</span>
+            </h2>
+            <p className="section-subtitle">
+              Conheça minha trajetória, meus interesses e o que me motiva a criar.
+            </p>
+
+            <div className="about-grid">
+              <div className="about-text">
+                <p>
+                  Sou Vinicius Angelus, desenvolvedor de software com interesse em
+                  construir desde ferramentas de baixo nível até aplicações web completas.
+                  Gosto de entender como as coisas funcionam por dentro e transformar
+                  isso em projetos úteis e bem feitos.
+                </p>
+                <p>
+                  No meu GitHub você encontra projetos em C/C++ (jogos com Raylib,
+                  interfaces GTK no Linux), além de aplicações web com TypeScript e React.
+                  Atualmente também participo do desenvolvimento do MonitoraEdu, um TCC
+                  voltado ao gerenciamento de computadores em ambientes escolares.
+                </p>
+
+                <div className="about-highlights">
+                  <div className="about-highlight glass">
+                    <div className="about-highlight-icon">
+                      <CodeIcon />
+                    </div>
+                    <div>
+                      <h3>Do sistema ao produto</h3>
+                      <p>Experiência com C/C++, web e integração entre diferentes camadas.</p>
+                    </div>
+                  </div>
+                  <div className="about-highlight glass">
+                    <div className="about-highlight-icon">
+                      <SparkleIcon />
+                    </div>
+                    <div>
+                      <h3>Aprendizado na prática</h3>
+                      <p>Projetos reais para explorar linguagens, ferramentas e ideias.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="about-stats">
+                <div className="stat-card glass">
+                  <span className="stat-value">20+</span>
+                  <span className="stat-label">Repositórios públicos no GitHub</span>
+                </div>
+                <div className="stat-card glass">
+                  <span className="stat-value">6+</span>
+                  <span className="stat-label">Linguagens e tecnologias</span>
+                </div>
+                <div className="stat-card glass">
+                  <span className="stat-value">10+</span>
+                  <span className="stat-label">Projetos criados</span>
+                </div>
+                <div className="stat-card glass">
+                  <span className="stat-value">1</span>
+                  <span className="stat-label">TCC em desenvolvimento</span>
+                </div>
+                <a
+                  className="btn btn-primary about-more"
+                  href="#projetos"
+                  onClick={(e) => { e.preventDefault(); scrollTo('#projetos') }}
+                >
+                  Ver mais projetos
+                  <ArrowRightIcon />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Projetos */}
+        <section className="section" id="projetos">
+          <div className="container">
+            <div className="projects-header">
+              <div>
+                <p className="section-label">Projetos</p>
+                <h2 className="section-title">
+                  Trabalhos <span className="accent">selecionados</span>
+                </h2>
+                <p className="section-subtitle">
+                  Alguns projetos do meu GitHub que representam o que eu gosto de construir.
+                </p>
+              </div>
+              <a className="btn btn-outline" href={PROFILE.github} target="_blank" rel="noreferrer">
+                Ver GitHub
+                <ExternalIcon />
+              </a>
+            </div>
+
+            <div className="projects-grid">
+              {PROJECTS.map((project) => (
+                <article className="project-card glass" key={project.title}>
+                  <div className="project-image">
+                    <div className={`project-image-inner ${project.imageClass}`}>
+                      <span>{'</>'}</span>
+                    </div>
+                    <div className="project-image-overlay" />
+                  </div>
+                  <div className="project-body">
+                    <div className="project-tags">
+                      {project.tags.map((tag) => (
+                        <span className="tag" key={tag}>{tag}</span>
+                      ))}
+                    </div>
+                    <h3>{project.title}</h3>
+                    <p>{project.description}</p>
+                    <div className="project-links">
+                      <a className="project-link" href={project.repo} target="_blank" rel="noreferrer">
+                        Ver no GitHub <ExternalIcon />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="section-cta">
+              <a
+                className="btn btn-primary"
+                href="#habilidades"
+                onClick={(e) => { e.preventDefault(); scrollTo('#habilidades') }}
+              >
+                Ver habilidades
+                <ArrowRightIcon />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Habilidades */}
+        <section className="section" id="habilidades">
+          <div className="container">
+            <p className="section-label">Habilidades</p>
+            <h2 className="section-title">
+              Tecnologias & <span className="accent">ferramentas</span>
+            </h2>
+            <p className="section-subtitle">
+              Tecnologias que aparecem nos meus projetos e estudos.
+            </p>
+
+            <div className="skills-grid">
+              {SKILL_GROUPS.map((group) => (
+                <div className="skill-group glass" key={group.title}>
+                  <div className="skill-group-header">
+                    <div className="skill-group-icon"><group.icon /></div>
+                    <h3>{group.title}</h3>
+                  </div>
+                  <div className="skill-tags">
+                    {group.skills.map((skill) => (
+                      <span className="skill-tag" key={skill}>{skill}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contato */}
+        <section className="section" id="contato">
+          <div className="container">
+            <p className="section-label">Contato</p>
+            <h2 className="section-title">
+              Vamos <span className="accent">conversar?</span>
+            </h2>
+            <p className="section-subtitle">
+              Tem um projeto em mente ou quer trocar uma ideia? Me encontre por aqui.
+            </p>
+
+            <div className="contact-grid">
+              <div className="contact-info glass">
+                <h3>Informações de contato</h3>
+                <p>
+                  O melhor lugar para ver meus projetos é o GitHub. Você também pode
+                  me chamar por email ou pelas redes abaixo.
+                </p>
+
+                <div className="contact-items">
+                  <div className="contact-item">
+                    <div className="contact-item-icon">
+                      <MailIcon />
+                    </div>
+                    <div>
+                      <span className="label">Email</span>
+                      <a className="value" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+                    </div>
+                  </div>
+                  <div className="contact-item">
+                    <div className="contact-item-icon">
+                      <MapPinIcon />
+                    </div>
+                    <div>
+                      <span className="label">Localização</span>
+                      <span className="value">{PROFILE.location}</span>
+                    </div>
+                  </div>
+                  <div className="contact-item">
+                    <div className="contact-item-icon">
+                      <GitHubIcon />
+                    </div>
+                    <div>
+                      <span className="label">GitHub</span>
+                      <a className="value" href={PROFILE.github} target="_blank" rel="noreferrer">github.com/{PROFILE.handle}</a>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="contact-socials">
+                  <a className="social-link" href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+                    <GitHubIcon />
+                  </a>
+                  <a className="social-link" href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+                    <LinkedInIcon />
+                  </a>
+                  <a className="social-link" href={`mailto:${PROFILE.email}`} aria-label="Email">
+                    <MailIcon />
+                  </a>
+                </div>
+              </div>
+
+              <form className="contact-form glass" onSubmit={handleSubmit}>
+                <div className="form-row">
+                  <div className="field">
+                    <label htmlFor="name">Nome</label>
+                    <input id="name" name="name" type="text" placeholder="Seu nome" autoComplete="name" required />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="seu@email.com" autoComplete="email" required />
+                  </div>
+                </div>
+                <div className="field">
+                  <label htmlFor="message">Mensagem</label>
+                  <textarea id="message" name="message" placeholder="Como posso ajudar?" required />
+                </div>
+                <button type="submit" className="btn btn-primary form-submit">
+                  Enviar mensagem
+                  <ArrowRightIcon />
+                </button>
+                <p className="form-note">
+                  * O botão abre seu aplicativo de email com a mensagem preenchida.
+                </p>
+              </form>
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer className="footer">
         <div className="footer-inner">
           <p className="footer-brand">
-            © {new Date().getFullYear()} <strong>{PROFILE.name}</strong>.
+            © {new Date().getFullYear()} <strong>{PROFILE.name}</strong>. Feito com cuidado.
           </p>
           <div className="footer-links">
             <a href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
-          
+          <button
+            className="footer-top"
+            aria-label="Voltar ao topo"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          >
+            <ArrowUpIcon />
+          </button>
         </div>
       </footer>
     </div>

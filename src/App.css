@@ -1233,3 +1233,14 @@ a.value:hover {
   justify-content: center;
   margin-top: 40px;
 }
+
+/* Logo do projeto no card */
+.project-logo {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  border-radius: 20px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+  position: relative;
+  z-index: 1;
+}

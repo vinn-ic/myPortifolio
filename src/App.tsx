@@ -15,6 +15,7 @@ import {
 import reactLogo from './assets/react.svg'
 import goLogo from './assets/go.svg'
 import cppLogo from './assets/cplusplus.svg'
+import arduinoLogo from './assets/arduino.svg'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -205,12 +206,6 @@ function App() {
                 )}
               </p>
 
-              <p className="hero-description">
-                Gosto de construir soluções que vão do baixo nível ao web:
-                de ferramentas em C/C++ e jogos com Raylib a aplicações
-                completas com React, TypeScript e Node.js.
-              </p>
-
               <div className="hero-actions">
                 <a
                   className="btn btn-primary"
@@ -271,6 +266,11 @@ function App() {
                 <span className="icon"><img src={cppLogo} width={50} alt="C++" /></span>
                 <span>C++</span>
               </div>
+              <div className="hero-float hero-float-4 glass">
+                <span className="icon"><img src={arduinoLogo} width={50} alt="Eletrônica" /></span>
+                <span>Eletrônica</span>
+              </div>
+              
             </div>
           </div>
 
@@ -299,15 +299,14 @@ function App() {
             <div className="about-grid">
               <div className="about-text">
                 <p>
-                  Sou Vinicius Angelus, desenvolvedor de software com interesse em
-                  construir desde ferramentas de baixo nível até aplicações web completas.
-                  Gosto de entender como as coisas funcionam por dentro e transformar
-                  isso em projetos úteis e bem feitos.
+                 Estudou Desenvolvimento de Sistemas na ETEC Prof. Camargo Aranha, com experiência 
+                 em projetos pessoais/profissionais utilizando Python, PHP, 
+                 JavaScript (Node.js), Go, C++, usando Git/GitHub para gerenciamento de projetos.
                 </p>
                 <p>
                   No meu GitHub você encontra projetos em C/C++ (jogos com Raylib,
                   interfaces GTK no Linux), além de aplicações web com TypeScript e React.
-                  Atualmente também participo do desenvolvimento do MonitoraEdu, um TCC
+                  também participei do desenvolvimento do <a className='project-link' href={'https://github.com/3DBMonitoraEdu/TCC'} target="_blank" rel="noreferrer"> MonitoraEdu</a>, um TCC
                   voltado ao gerenciamento de computadores em ambientes escolares.
                 </p>
 
@@ -350,14 +349,7 @@ function App() {
                   <span className="stat-value">1</span>
                   <span className="stat-label">TCC em desenvolvimento</span>
                 </div>
-                <a
-                  className="btn btn-primary about-more"
-                  href="#projetos"
-                  onClick={(e) => { e.preventDefault(); scrollTo('#projetos') }}
-                >
-                  Ver mais projetos
-                  <ArrowRightIcon />
-                </a>
+                
               </div>
             </div>
           </div>

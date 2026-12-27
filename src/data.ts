@@ -9,7 +9,7 @@ export const PROFILE = {
   github: 'https://github.com/vinn-ic',
   linkedin: 'https://www.linkedin.com/in/vinicius-angelus-739b42376/', // coloque seu LinkedIn aqui
   email: 'viniciusangelus30@gmail.com', // coloque seu email aqui
-  location: 'Brasil',
+  location: 'São Paulo',
 }
 
 export const NAV_LINKS = [

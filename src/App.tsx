@@ -15,6 +15,7 @@ import {
 import reactLogo from './assets/react.svg'
 import goLogo from './assets/go.svg'
 import cppLogo from './assets/cplusplus.svg'
+import arduinoLogo from './assets/arduino.svg'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -205,12 +206,6 @@ function App() {
                 )}
               </p>
 
-              <p className="hero-description">
-                Gosto de construir soluções que vão do baixo nível ao web:
-                de ferramentas em C/C++ e jogos com Raylib a aplicações
-                completas com React, TypeScript e Node.js.
-              </p>
-
               <div className="hero-actions">
                 <a
                   className="btn btn-primary"
@@ -270,6 +265,10 @@ function App() {
               <div className="hero-float hero-float-3 glass">
                 <span className="icon"><img src={cppLogo} width={50} alt="C++" /></span>
                 <span>C++</span>
+              </div>
+              <div className="hero-float hero-float-4 glass">
+                <span className="icon"><img src={arduinoLogo} width={50} alt="Eletronica" /></span>
+                <span>Eletronica</span>
               </div>
             </div>
           </div>

@@ -27,26 +27,26 @@ export const PROJECTS = [
       'Plataforma multiplataforma para gerenciamento de computadores em ambientes escolares. Conta com agente em Go (Windows Service/systemd), backend em Express.js + SQLite e frontend em React + TypeScript.',
     tags: ['TypeScript', 'React', 'Go', 'Express', 'SQLite'],
     imageClass: 'p1',
-    demo: 'https://github.com/3DBMonitoraEdu/TCC',
+    demo: 'https://github.com/3DBMonitoraEdu/TCC/blob/main/diagrama-camadas.png',
     repo: 'https://github.com/3DBMonitoraEdu/TCC',
   },
   {
-    title: 'xinput-GUi',
+    title: 'InteraKids',
     description:
-      'Interface gráfica em C com GTK para manipulação de dispositivos de entrada X11 no Linux. Facilita configurações que normalmente exigem comandos no terminal.',
+      'InteraKids é um aplicativo feito para crianças em fase de alfabetização. Ele associa imagens de animais a áudios em português, inglês e ao som do próprio animal. A ideia é aprender brincando, com toques na tela e estímulos sonoros.',
     tags: ['C', 'GTK', 'Linux', 'X11'],
     imageClass: 'p2',
-    demo: 'https://github.com/vinn-ic/xinput-GUi',
-    repo: 'https://github.com/vinn-ic/xinput-GUi',
+    demo: 'https://github.com/vinn-ic/InteraKids.git',
+    repo: 'https://github.com/vinn-ic/InteraKids.git',
   },
   {
-    title: 'Geometry Vibes',
+    title: 'Chess',
     description:
-      'Jogo com geração infinita de mapa, construído em C++ usando Raylib. Foco em gameplay fluido e mecânicas simples com desafio progressivo.',
-    tags: ['C++', 'Raylib', 'Game Dev'],
+      'Um jogo de xadrez completo feito em C++ usando a biblioteca Raylib. O projeto implementa a maioria das regras oficiais do xadrez, com uma interface simples e jogabilidade fluida.',
+    tags: ['C++', 'Raylib', 'Game Dev', 'Chess'],
     imageClass: 'p3',
-    demo: 'https://github.com/vinn-ic/geometry-vibes',
-    repo: 'https://github.com/vinn-ic/geometry-vibes',
+    demo: 'https://github.com/vinn-ic/chess.git',
+    repo: 'https://github.com/vinn-ic/chess.git',
   },
 ]
 

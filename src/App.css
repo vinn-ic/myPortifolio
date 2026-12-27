@@ -4,7 +4,13 @@
   min-height: 100vh;
   isolation: isolate;
 }
-
+.link:link{
+  font-style: italic;
+}
+link:hover{
+    color: #ff0000;
+  text-decoration: underline
+}
 section[id] {
   scroll-margin-top: 72px;
 }
@@ -230,18 +236,12 @@ section[id] {
   padding-bottom: 72px;
   position: relative;
 }
-/* Bloco de texto deslocado um pouco à esquerda e com mais largura
-   para o nome completo não quebrar em duas linhas no desktop */
-.hero-copy {
-  margin-left: -32px;
-}
-
 .hero-inner {
   width: min(100% - 48px, var(--max-width));
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr);
-  gap: 32px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 38px;
   align-items: center;
 }
 
@@ -277,12 +277,12 @@ section[id] {
 
 .hero-title .name {
   display: block;
-  font-size: clamp(32px, 4.4vw, 52px);
-  white-space: nowrap;
   background: linear-gradient(135deg, #c4b5fd 0%, var(--accent) 35%, var(--accent-2) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  font-size: clamp(32px, 4.4vw, 52px);
+  white-space: nowrap;
 }
 
 .hero-role {
@@ -448,12 +448,13 @@ section[id] {
   display: flex;
   align-items: center;
   gap: 10px;
-  animation: bob 5s ease-in-out infinite;
+  animation: bob 3s ease-in-out infinite;
 }
 
 .hero-float .icon {
   font-size: 18px;
   line-height: 1;
+  width: fit-content;
 }
 
 .hero-float-1 {
@@ -468,9 +469,9 @@ section[id] {
   animation-delay: 1.5s;
 }
 .hero-float-3 {
-  bottom: 25%;
-  right: -5%;
-  animation-delay: 0.5s;
+  right: 0%;
+  bottom: 0%;
+  animation-delay: 1.5s;
 }
 .hero-float-4 {
   bottom: 85%;
@@ -529,13 +530,6 @@ section[id] {
     grid-template-columns: 1fr;
     gap: 32px;
     text-align: center;
-  }
-  .hero-copy {
-    margin-left: 0;
-  }
-  .hero-title .name {
-    font-size: clamp(32px, 6vw, 52px);
-    white-space: normal;
   }
   .hero-badge {
     margin-inline: auto;
@@ -1194,18 +1188,6 @@ a.value:hover {
   50.01%, 100% { opacity: 0; }
 }
 
-/* Hero float 3 */
-.hero-float-3 {
-  top: 58%;
-  right: -10px;
-  animation-delay: 0.8s;
-}
-
-@media (max-width: 960px) {
-  .hero-float-3 {
-    right: 0;
-  }
-}
 
 /* Botões de navegação entre seções */
 .about-more {

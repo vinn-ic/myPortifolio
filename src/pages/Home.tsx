@@ -1,7 +1,74 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRightIcon, GitHubIcon, LinkedInIcon, MailIcon, PROFILE } from '../data'
+import reactLogo from '../assets/react.svg'
+import goLogo from '../assets/go.svg'
+import cppLogo from '../assets/cplusplus.svg'
 
 export default function Home() {
+  const line1 = 'Olá, eu sou'
+  const line2 = PROFILE.name
+  const line3 = PROFILE.role
+
+  const [t1, setT1] = useState('')
+  const [t2, setT2] = useState('')
+  const [t3, setT3] = useState('')
+  const [done, setDone] = useState(false)
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
+      setT1(line1)
+      setT2(line2)
+      setT3(line3)
+      setDone(true)
+      return
+    }
+
+    let i = 0
+    let j = 0
+    let k = 0
+    const timers: number[] = []
+
+    const type3 = () => {
+      if (k <= line3.length) {
+        setT3(line3.slice(0, k))
+        k++
+        timers.push(window.setTimeout(type3, 45))
+      } else {
+        setDone(true)
+      }
+    }
+
+    const type2 = () => {
+      if (j <= line2.length) {
+        setT2(line2.slice(0, j))
+        j++
+        timers.push(window.setTimeout(type2, 55))
+      } else {
+        timers.push(window.setTimeout(type3, 250))
+      }
+    }
+
+    const type1 = () => {
+      if (i <= line1.length) {
+        setT1(line1.slice(0, i))
+        i++
+        timers.push(window.setTimeout(type1, 55))
+      } else {
+        timers.push(window.setTimeout(type2, 250))
+      }
+    }
+
+    timers.push(window.setTimeout(type1, 300))
+
+    return () => timers.forEach(clearTimeout)
+  }, [line1, line2, line3])
+
+  const cursor = (active: boolean) => (
+    <span className={`typing-cursor ${active ? 'active' : ''}`} aria-hidden="true">|</span>
+  )
+
   return (
     <section className="hero page-home" id="inicio">
       <div className="hero-inner">
@@ -11,22 +78,27 @@ export default function Home() {
             Disponível para novos projetos
           </p>
 
-          <h1 className="hero-title">
-            Olá, eu sou
-            <span className="name">{PROFILE.name}</span>
+          <h1 className="hero-title" aria-label={`${line1} ${line2}`}>
+            <span className="typing-line">
+              {t1}
+              {t1.length < line1.length && cursor(true)}
+            </span>
+            <span className="name typing-line">
+              {t2}
+              {t1.length >= line1.length && t2.length < line2.length && cursor(true)}
+            </span>
           </h1>
 
-          <p className="hero-role">{PROFILE.role}</p>
-
-          <p className="hero-description">
-            Gosto de construir soluções que vão do baixo nível ao web:
-            de ferramentas em C/C++ e jogos com Raylib a aplicações
-            completas com React, TypeScript e Node.js.
+          <p className="hero-role" aria-label={line3}>
+            {t3}
+            {t2.length >= line2.length && !done && cursor(true)}
+            {done && cursor(false)}
           </p>
 
+
           <div className="hero-actions">
-            <Link className="btn btn-primary" to="/projetos">
-              Ver projetos
+            <Link className="btn btn-primary" to="/sobre">
+              Ver Sobre
               <ArrowRightIcon />
             </Link>
             <Link className="btn btn-outline" to="/contato">
@@ -65,28 +137,22 @@ export default function Home() {
           </div>
 
           <div className="hero-float hero-float-1 glass">
-            <span className="icon"><img src="src/assets/react.svg" width={50}/></span>
-            <span>react</span>
+            <span className="icon"><img src={reactLogo} width={50} alt="React" /></span>
+            <span>React</span>
           </div>
           <div className="hero-float hero-float-2 glass">
-            <span className="icon" >
-              
-          
-            <img src="src/assets/go.svg" width={50}/>
-          </span>
+            <span className="icon"><img src={goLogo} width={50} alt="Go" /></span>
             <span>Go</span>
           </div>
 
           <div className="hero-float hero-float-3 glass">
-            <span className="icon"><img src="src/assets/cplusplus.svg" width={50}/></span>
+            <span className="icon"><img src={cppLogo} width={50} alt="C++" /></span>
             <span>C++</span>
           </div>
-
-          <div className="hero-float hero-float-4 glass">
+           <div className="hero-float hero-float-4 glass">
             <span className="icon"><img src="src/assets/arduino.svg" width={50}/></span>
-            <span>C++</span>
+            <span>Eletronica</span>
           </div>
-            
         </div>
       </div>
     </section>

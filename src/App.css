@@ -1160,3 +1160,44 @@ a.value:hover {
   display: block;
   background: #1a1a2e;
 }
+
+/* ========== Typing animation ========== */
+.typing-line {
+  display: block;
+  min-height: 1.1em;
+}
+
+.typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent-2);
+  font-weight: 400;
+  opacity: 0;
+}
+
+.typing-cursor.active {
+  opacity: 1;
+  animation: cursor-blink 0.8s steps(1) infinite;
+}
+
+.hero-role .typing-cursor {
+  color: #c4b5fd;
+}
+
+@keyframes cursor-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* Hero float 3 */
+.hero-float-3 {
+  top: 58%;
+  right: -10px;
+  animation-delay: 0.8s;
+}
+
+@media (max-width: 960px) {
+  .hero-float-3 {
+    right: 0;
+  }
+}

@@ -1,4 +1,6 @@
-import { ExternalIcon, PROFILE, PROJECTS } from '../data'
+import { ExternalIcon, PROFILE, PROJECTS, ArrowRightIcon } from '../data'
+import { Link } from 'react-router-dom'
+
 
 export default function Projects() {
   return (
@@ -45,6 +47,10 @@ export default function Projects() {
               </div>
             </article>
           ))}
+           <Link className="btn btn-primary" to="/habilidades">
+              Ver habilidades
+              <ArrowRightIcon />
+          </Link>
         </div>
       </div>
     </section>

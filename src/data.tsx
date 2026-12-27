@@ -77,13 +77,13 @@ export const ArrowUpIcon = () => (
 
 /* ---------- Dados (edite aqui) ---------- */
 export const PROFILE = {
-  name: 'Vinicius Angelus',
-  handle: 'vinn-ic',
+  name: 'Vinicius Angelus dos Santos',
+  handle: 'Vinicius Angelus',
   role: 'Desenvolvedor de Software',
   avatar: 'https://avatars.githubusercontent.com/u/180472309?v=4',
   github: 'https://github.com/vinn-ic',
-  linkedin: 'https://www.linkedin.com/', // coloque seu LinkedIn aqui
-  email: 'seuemail@exemplo.com', // coloque seu email aqui
+  linkedin: 'https://www.linkedin.com/in/vinicius-angelus-739b42376/', // coloque seu LinkedIn aqui
+  email: 'viniciusangelus30@gmail.com', // coloque seu email aqui
   location: 'Brasil',
 }
 

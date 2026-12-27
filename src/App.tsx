@@ -89,19 +89,13 @@ function App() {
       <footer className="footer">
         <div className="footer-inner">
           <p className="footer-brand">
-            © {new Date().getFullYear()} <strong>{PROFILE.name}</strong>. Feito com cuidado.
+            © {new Date().getFullYear()} <strong>{PROFILE.name}</strong>.
           </p>
           <div className="footer-links">
             <a href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a>
             <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
-          <button
-            className="footer-top"
-            aria-label="Voltar ao topo"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          >
-            <ArrowUpIcon />
-          </button>
+          
         </div>
       </footer>
     </div>

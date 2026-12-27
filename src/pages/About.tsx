@@ -1,4 +1,6 @@
-import { CodeIcon, SparkleIcon } from '../data'
+import { CodeIcon, SparkleIcon, ArrowRightIcon } from '../data'
+import { Link } from 'react-router-dom'
+
 
 export default function About() {
   return (
@@ -66,6 +68,10 @@ export default function About() {
               <span className="stat-value">1</span>
               <span className="stat-label">TCC em desenvolvimento</span>
             </div>
+          <Link className="btn btn-primary" to="/projetos">
+              Ver mais projetos
+              <ArrowRightIcon />
+          </Link>
           </div>
         </div>
       </div>

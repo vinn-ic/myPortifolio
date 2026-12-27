@@ -3,19 +3,10 @@
   position: relative;
   min-height: 100vh;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
 }
 
-.main-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.page {
-  padding-top: 140px;
-  min-height: calc(100vh - 88px);
+section[id] {
+  scroll-margin-top: 72px;
 }
 
 .bg-blobs {
@@ -232,7 +223,7 @@
 
 /* ========== Hero ========== */
 .hero {
-  min-height: calc(100vh - 88px);
+  min-height: 100vh;
   display: flex;
   align-items: center;
   padding-top: 120px;
@@ -1200,4 +1191,17 @@ a.value:hover {
   .hero-float-3 {
     right: 0;
   }
+}
+
+/* Botões de navegação entre seções */
+.about-more {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.section-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
 }

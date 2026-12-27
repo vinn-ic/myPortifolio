@@ -404,7 +404,7 @@ function App() {
                 <article className="project-card glass" key={project.title}>
                   <div className="project-image">
                     <div className={`project-image-inner ${project.imageClass}`}>
-                      <span>{'</>'}</span>
+                      <img className="project-logo" src={project.image} alt={`Logo do projeto ${project.title}`} />
                     </div>
                     <div className="project-image-overlay" />
                   </div>

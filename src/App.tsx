@@ -4,18 +4,19 @@ import { NAV_LINKS, PROFILE, PROJECTS, SKILL_GROUPS } from './data'
 import {
   ArrowRightIcon,
   ArrowUpIcon,
-  CodeIcon,
   ExternalIcon,
+  CertificateIcon,
   GitHubIcon,
+  GraduationCapIcon,
+  LanguageIcon,
   LinkedInIcon,
   MailIcon,
   MapPinIcon,
-  SparkleIcon,
 } from './icons'
-import reactLogo from './assets/react.svg'
-import goLogo from './assets/go.svg'
-import cppLogo from './assets/cplusplus.svg'
-import arduinoLogo from './assets/arduino.svg'
+import reactLogo from './assets/tecIcons/react.svg'
+import goLogo from './assets/tecIcons/go.svg'
+import cppLogo from './assets/tecIcons/cplusplus.svg'
+import arduinoLogo from './assets/tecIcons/arduino.svg'
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -310,46 +311,70 @@ function App() {
                   voltado ao gerenciamento de computadores em ambientes escolares.
                 </p>
 
-                <div className="about-highlights">
-                  <div className="about-highlight glass">
-                    <div className="about-highlight-icon">
-                      <CodeIcon />
-                    </div>
+                <article className="about-card-f glass">
+                  <div className="about-card-header">
+                    <div className="about-card-icon"><GraduationCapIcon /></div>
                     <div>
-                      <h3>Do sistema ao produto</h3>
-                      <p>Experiência com C/C++, web e integração entre diferentes camadas.</p>
+                      <h3>Formação Acadêmica</h3>
+                      <span className="about-card-meta">São Paulo · 2024 – 2026</span>
                     </div>
                   </div>
-                  <div className="about-highlight glass">
-                    <div className="about-highlight-icon">
-                      <SparkleIcon />
-                    </div>
-                    <div>
-                      <h3>Aprendizado na prática</h3>
-                      <p>Projetos reais para explorar linguagens, ferramentas e ideias.</p>
-                    </div>
+                  <p className="about-card-title">Ensino Médio Técnico em Desenvolvimento de Sistemas</p>
+                  <p className="about-card-sub">ETEC Professor Camargo Aranha</p>
+                  <div className="about-card-tags">
+                    <span className="tag">HTML/CSS</span>
+                    <span className="tag">JavaScript</span>
+                    <span className="tag">Node.js</span>
+                    <span className="tag">React.js</span>
+                    <span className="tag">Java</span>
+                    <span className="tag">Python</span>
+                    <span className="tag">PHP / Laravel</span>
+                    <span className="tag">MySQL</span>
+                    <span className="tag">Git</span>
+                    <span className="tag">Sistemas Embarcados</span>
+                    <span className="tag">Design Gráfico</span>
                   </div>
-                </div>
+                </article>
               </div>
 
-              <div className="about-stats">
-                <div className="stat-card glass">
-                  <span className="stat-value">20+</span>
-                  <span className="stat-label">Repositórios públicos no GitHub</span>
-                </div>
-                <div className="stat-card glass">
-                  <span className="stat-value">6+</span>
-                  <span className="stat-label">Linguagens e tecnologias</span>
-                </div>
-                <div className="stat-card glass">
-                  <span className="stat-value">10+</span>
-                  <span className="stat-label">Projetos criados</span>
-                </div>
-                <div className="stat-card glass">
-                  <span className="stat-value">1</span>
-                  <span className="stat-label">TCC em desenvolvimento</span>
-                </div>
-                
+              <div className="about-cards">
+                <article className="about-card glass">
+                  <div className="about-card-header">
+                    <div className="about-card-icon"><CertificateIcon /></div>
+                    <div>
+                      <h3>Certificações e Cursos</h3>
+                    </div>
+                  </div>
+                  <ul className="about-card-list">
+                    <li>
+                      <strong>Conceitos Básicos de Redes</strong>
+                      <span>Cisco Networking Academy · 2026</span>
+                    </li>
+                    <li>
+                      <strong>Administrando Banco de Dados</strong>
+                      <span>Fundação Bradesco | Escola Virtual · 2026</span>
+                    </li>
+                  </ul>
+                </article>
+
+                <article className="about-card glass">
+                  <div className="about-card-header">
+                    <div className="about-card-icon"><LanguageIcon /></div>
+                    <div>
+                      <h3>Idiomas</h3>
+                    </div>
+                  </div>
+                  <ul className="about-card-list">
+                    <li>
+                      <strong>Português</strong>
+                      <span>Nativo</span>
+                    </li>
+                    <li>
+                      <strong>Inglês</strong>
+                      <span>Básico</span>
+                    </li>
+                  </ul>
+                </article>
               </div>
             </div>
           </div>

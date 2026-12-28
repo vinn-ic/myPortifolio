@@ -242,7 +242,7 @@ function App() {
             <div className="hero-copy">
               <p className="hero-badge glass">
                 <span className="dot" />
-                Disponível para novos projetos
+                Disponível
               </p>
 
               <h1 className="hero-title" aria-label={`${line1} ${line2}`}>
@@ -265,14 +265,7 @@ function App() {
               </p>
 
               <div className="hero-actions">
-                <a
-                  className="btn btn-primary"
-                  href="#projetos"
-                  onClick={(e) => { e.preventDefault(); scrollTo('#projetos') }}
-                >
-                  Ver projetos
-                  <ArrowRightIcon />
-                </a>
+              
                 <a
                   className="btn btn-outline"
                   href="#contato"
@@ -633,7 +626,7 @@ function App() {
       <footer className="footer">
         <div className="footer-inner">
           <p className="footer-brand">
-            © {new Date().getFullYear()} <strong>{PROFILE.name}</strong>. Feito com cuidado.
+            © {new Date().getFullYear()} <strong>{PROFILE.name}</strong>. Feito com apoio de IA.
           </p>
           <div className="footer-links">
             <a href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a>

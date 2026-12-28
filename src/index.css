@@ -6,8 +6,8 @@
   --accent: #8b5cf6;
   --accent-2: #22d3ee;
   --accent-pink: #ec4899;
-  --glass: rgba(255, 255, 255, 0.06);
-  --glass-strong: rgba(255, 255, 255, 0.1);
+  --glass: rgba(18, 18, 32, 0.62);
+  --glass-strong: rgba(24, 24, 42, 0.78);
   --glass-border: rgba(255, 255, 255, 0.14);
   --glass-border-light: rgba(255, 255, 255, 0.28);
   --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
@@ -148,6 +148,12 @@ textarea {
   -webkit-backdrop-filter: blur(16px) saturate(120%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(20, 20, 36, 0.94);
+  }
 }
 
 .btn {

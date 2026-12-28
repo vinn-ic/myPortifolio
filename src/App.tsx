@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import './App.css'
 import { NAV_LINKS, PROFILE, PROJECTS, SKILL_GROUPS } from './data'
 import {
@@ -17,11 +19,66 @@ import reactLogo from './assets/tecIcons/react.svg'
 import goLogo from './assets/tecIcons/go.svg'
 import cppLogo from './assets/tecIcons/cplusplus.svg'
 import arduinoLogo from './assets/tecIcons/arduino.svg'
+import curriculoPdf from './assets/curriculo-vinicius-angelus.pdf'
+
+type Project = (typeof PROJECTS)[number]
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('#inicio')
+
+  // Modal de projeto (prints + README)
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const [slide, setSlide] = useState(0)
+  const [readme, setReadme] = useState('')
+  const [readmeStatus, setReadmeStatus] = useState<'loading' | 'done' | 'error'>('loading')
+
+  const openProject = (project: Project) => {
+    setSelectedProject(project)
+    setSlide(0)
+    setReadme('')
+    setReadmeStatus('loading')
+  }
+
+  const closeProject = () => setSelectedProject(null)
+
+  useEffect(() => {
+    if (!selectedProject) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeProject()
+      if (e.key === 'ArrowRight') setSlide((s) => (s + 1) % selectedProject.prints.length)
+      if (e.key === 'ArrowLeft') setSlide((s) => (s - 1 + selectedProject.prints.length) % selectedProject.prints.length)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [selectedProject])
+
+  useEffect(() => {
+    if (!selectedProject) return
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = '' }
+  }, [selectedProject])
+
+  useEffect(() => {
+    if (!selectedProject) return
+    const controller = new AbortController()
+    fetch(selectedProject.readmeUrl, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error('Erro ao carregar README')
+        return res.text()
+      })
+      .then((text) => {
+        setReadme(text)
+        setReadmeStatus('done')
+      })
+      .catch((err) => {
+        if (err.name === 'AbortError') return
+        setReadme('')
+        setReadmeStatus('error')
+      })
+    return () => controller.abort()
+  }, [selectedProject])
 
   // Animação de digitação na Hero (dispara quando a página é aberta)
   const line1 = 'Olá, eu sou'
@@ -377,6 +434,13 @@ function App() {
                 </article>
               </div>
             </div>
+
+            <div className="about-actions">
+              <a className="btn btn-primary" href={curriculoPdf} target="_blank" rel="noreferrer">
+                Ver currículo
+                <ExternalIcon />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -401,12 +465,21 @@ function App() {
 
             <div className="projects-grid">
               {PROJECTS.map((project) => (
-                <article className="project-card glass" key={project.title}>
+                <article
+                  className="project-card glass project-card-clickable"
+                  key={project.title}
+                  onClick={() => openProject(project)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProject(project) } }}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Abrir detalhes do projeto ${project.title}`}
+                >
                   <div className="project-image">
                     <div className={`project-image-inner ${project.imageClass}`}>
                       <img className="project-logo" src={project.image} alt={`Logo do projeto ${project.title}`} />
                     </div>
                     <div className="project-image-overlay" />
+                    <div className="project-open-hint">Clique para ver detalhes</div>
                   </div>
                   <div className="project-body">
                     <div className="project-tags">
@@ -417,7 +490,13 @@ function App() {
                     <h3>{project.title}</h3>
                     <p>{project.description}</p>
                     <div className="project-links">
-                      <a className="project-link" href={project.repo} target="_blank" rel="noreferrer">
+                      <a
+                        className="project-link"
+                        href={project.repo}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                      >
                         Ver no GitHub <ExternalIcon />
                       </a>
                     </div>
@@ -426,16 +505,6 @@ function App() {
               ))}
             </div>
 
-            <div className="section-cta">
-              <a
-                className="btn btn-primary"
-                href="#habilidades"
-                onClick={(e) => { e.preventDefault(); scrollTo('#habilidades') }}
-              >
-                Ver habilidades
-                <ArrowRightIcon />
-              </a>
-            </div>
           </div>
         </section>
 
@@ -459,7 +528,10 @@ function App() {
                   </div>
                   <div className="skill-tags">
                     {group.skills.map((skill) => (
-                      <span className="skill-tag" key={skill}>{skill}</span>
+                      <span className={`skill-tag ${skill.icon ? 'has-icon' : ''}`} key={skill.name}>
+                        {skill.icon && <img className="skill-icon" src={skill.icon} alt="" aria-hidden="true" loading="lazy" />}
+                        <span>{skill.name}</span>
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -576,6 +648,100 @@ function App() {
           </button>
         </div>
       </footer>
+
+      {selectedProject && (
+        <div className="modal-backdrop" onClick={closeProject} role="dialog" aria-modal="true" aria-label={`Detalhes do projeto ${selectedProject.title}`}>
+          <div className="modal glass" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div className="modal-title-wrap">
+                <img className="modal-project-logo" src={selectedProject.image} alt="" aria-hidden="true" />
+                <div>
+                  <p className="section-label">Projeto</p>
+                  <h3 className="modal-title">{selectedProject.title}</h3>
+                </div>
+              </div>
+              <div className="modal-header-actions">
+                <a className="btn btn-outline modal-github" href={selectedProject.repo} target="_blank" rel="noreferrer">
+                  GitHub <ExternalIcon />
+                </a>
+                <button className="modal-close" onClick={closeProject} aria-label="Fechar modal">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18" /><path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div className="modal-carousel">
+              <div className="carousel-viewport">
+                {selectedProject.prints.length > 0 ? (
+                  <img
+                    className="carousel-image"
+                    src={selectedProject.prints[slide]}
+                    alt={`Print ${slide + 1} do projeto ${selectedProject.title}`}
+                  />
+                ) : (
+                  <div className="carousel-empty">Sem imagens disponíveis.</div>
+                )}
+
+                {selectedProject.prints.length > 1 && (
+                  <>
+                    <button
+                      className="carousel-nav prev"
+                      aria-label="Imagem anterior"
+                      onClick={() => setSlide((s) => (s - 1 + selectedProject.prints.length) % selectedProject.prints.length)}
+                    >
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    </button>
+                    <button
+                      className="carousel-nav next"
+                      aria-label="Próxima imagem"
+                      onClick={() => setSlide((s) => (s + 1) % selectedProject.prints.length)}
+                    >
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {selectedProject.prints.length > 1 && (
+                <div className="carousel-dots">
+                  {selectedProject.prints.map((_: string, i: number) => (
+                    <button
+                      key={i}
+                      className={`carousel-dot ${i === slide ? 'active' : ''}`}
+                      aria-label={`Ir para imagem ${i + 1}`}
+                      aria-pressed={i === slide}
+                      onClick={() => setSlide(i)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="modal-readme">
+              <div className="modal-readme-header">
+                <h4>README.md</h4>
+                <span className="modal-readme-source">fonte: GitHub</span>
+              </div>
+              <div className="modal-readme-body">
+                {readmeStatus === 'loading' && <p className="readme-status">Carregando README...</p>}
+                {readmeStatus === 'error' && (
+                  <p className="readme-status">
+                    Não foi possível carregar o README.{' '}
+                    <a className="project-link" href={selectedProject.repo} target="_blank" rel="noreferrer">Abrir no GitHub</a>
+                  </p>
+                )}
+                {readmeStatus === 'done' && (
+                  <div className="readme-markdown">
+                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{readme}</ReactMarkdown>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
